@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kawaii Chikawa Планер — Новогодние каникулы</title>
+<style>
+  :root {
+    --bg: #fff5f9;
+    --card: #ffffff;
+    --text: #4a3b4a;
+    --pink: #ff7eb3;
+    --pink-soft: #ffe1ef;
+    --pink-border: #ffc4dd;
+    --shadow: rgba(255,126,179,0.15);
+  }
+  body.night {
+    --bg: #1e1a2b;
+    --card: #2a2440;
+    --text: #e8dff5;
+    --pink: #ff9ecb;
+    --pink-soft: #3a2f55;
+    --pink-border: #5a4a7a;
+    --shadow: rgba(0,0,0,0.4);
+  }
+  body { font-family: 'Comic Sans MS', 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); max-width: 800px; margin: 0 auto; padding: 30px 20px; line-height: 1.6; transition: background .4s, color .4s; }
+  h1 { text-align: center; color: var(--pink); font-size: 2em; }
+  h2 { background: var(--pink-soft); padding: 8px 16px; border-radius: 20px; color: var(--pink); }
+  h3 { color: var(--pink); margin-bottom: 4px; }
+  ul { list-style: none; padding-left: 0; }
+  li { background: var(--card); border-radius: 14px; padding: 6px 14px; margin: 6px 0; box-shadow: 0 2px 6px var(--shadow); display: flex; align-items: center; gap: 10px; transition: all .3s; }
+  li.done { opacity: 0.55; }
+  li.done .task-text { text-decoration: line-through; }
+  .task-text { flex: 1; }
+  .done-btn { border: none; background: var(--pink-soft); color: var(--pink); font-weight: bold; border-radius: 10px; padding: 4px 10px; cursor: pointer; font-family: inherit; font-size: 0.85em; transition: all .2s; white-space: nowrap; }
+  .done-btn:hover { background: var(--pink); color: #fff; transform: scale(1.05); }
+  li.done .done-btn { background: #7ed957; color: #fff; }
+  blockquote { background: var(--pink-soft); border-left: 6px solid var(--pink-border); border-radius: 12px; padding: 10px 16px; font-style: italic; }
+  hr { border: none; border-top: 2px dashed var(--pink-border); margin: 30px 0; }
+  .day { background: var(--card); border-radius: 22px; padding: 14px 20px; margin: 18px 0; box-shadow: 0 4px 12px var(--shadow); transition: background .4s; }
+  .day.complete { box-shadow: 0 0 0 3px #7ed957, 0 4px 12px var(--shadow); }
+
+  /* Топ-бар */
+  .topbar { position: sticky; top: 0; z-index: 100; background: var(--bg); padding: 10px 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin-bottom: 10px; }
+  .progress-wrap { flex: 1 1 200px; background: var(--pink-soft); border-radius: 20px; height: 22px; overflow: hidden; min-width: 180px; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #ffb3d1, #ff7eb3); border-radius: 20px; transition: width .4s; text-align: center; color: #fff; font-size: 0.8em; line-height: 22px; font-weight: bold; }
+  .theme-btn, .reset-btn { border: none; background: var(--pink-soft); color: var(--pink); border-radius: 12px; padding: 6px 14px; cursor: pointer; font-family: inherit; font-weight: bold; transition: all .2s; }
+  .theme-btn:hover, .reset-btn:hover { background: var(--pink); color: #fff; }
+
+  /* Конфетти */
+  .confetti { position: fixed; width: 10px; height: 10px; top: -10px; z-index: 999; pointer-events: none; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(105vh) rotate(720deg); opacity: 0; } }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--pink); color: #fff; padding: 10px 20px; border-radius: 20px; font-weight: bold; opacity: 0; transition: all .4s; z-index: 1000; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar">0%</div></div>
+  <button class="theme-btn" onclick="toggleTheme()">🌙 Тема</button>
+  <button class="reset-btn" onclick="resetProgress()">🔄 Сброс</button>
+</div>
+
+<h1>✨🎀 Kawaii Chikawa Планер 🎀✨</h1>
+<p style="text-align:center;">❄️ 27 декабря — 15 января ❄️</p>
+<blockquote>🌸 «Тии-и! Каникулы с Чикавой — это самое кавайное время года!» 🌸</blockquote>
+
+<h2>🗓️ Неделя 1: Предпраздничная суета 🎄</h2>
+
+<div class="day" data-day="0"><h3>27 декабря (вс) — день лютого роблокса 🍡</h3><ul>
+<li><span class="task-text">🌅 Утро: проснуться в 12, смотреть тикиток</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌙 Вечер: созвониться с хуефофами и жестко играть в роблокс до утрааа</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌌 Ночь: отмена (не спим)</span><button class="done-btn">Сделано</button></li></ul></div>
+
+<h2>🗓️ Неделя 2: Волшебные каникулы ❄️</h2>
+
+<div class="day" data-day="1"><h3>28 декабря (пн) — первая ночёвка</h3><ul>
+<li><span class="task-text">🌅 Утро: в часов 11 вика идёт к ирине на ночевку</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">☀️ Днём: делаем лютый корейский макияж и идём гулять (в амазонию)</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌙 Вечер: купить чикенбрбрбр и газяву</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌌 Ночь: сидеть с хуефофами и творить дичь</span><button class="done-btn">Сделано</button></li></ul></div>
+
+<div class="day" data-day="2"><h3>29 декабря (вт) — ира манкюр + (вика поедет с ней)</h3><ul>
+<li><span class="task-text">🌅 Утро: едем в новчик на 61 тралике</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">☀️ Днём: сидим на макниюреее + играем с ари</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌙 Вечер: возвращаемся домой</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌌 Ночь: стикеры новый дроп + презентация</span><button class="done-btn">Сделано</button></li></ul></div>
+
+<div class="day" data-day="3"><h3>30 декабря (ср) — уборка/вика домой</h3><ul>
+<li><span class="task-text">🌅 Утро: в часов 11 расход</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌙 Вечер: прогулка + лепка сниговика(чикава)</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌌 Ночь: тикиток</span><button class="done-btn">Сделано</button></li></ul></div>
+
+<div class="day" data-day="4"><h3>31 декабря (чт) — подготовка нови год</h3><ul>
+<li><span class="task-text">🌅 Утро: утренний ттк</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">☀️ Днём: готовка салатов нямок</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌙 Вечер: приход гостей / тайный санта / подарки / созвон с хуефофами</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌌 Ночь: лютые конкурсы / нямаем вкусности / прогулка семейная / фотосессия / ттк с братьями / разные тикитоки / ночевка</span><button class="done-btn">Сделано</button></li></ul></div>
+
+<div class="day" data-day="5"><h3>1 января (пт) — день ленивого счастья</h3><ul>
+<li><span class="task-text">🌅 Утро: спать до обеда</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">☀️ Днём: идем все к бабушке на др</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌙 Вечер: повторим фотки и видео</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌌 Ночь: ЛЮТЕЙШИЙ ТТК - ЗАСТАВЛЯЕМ БРАТЬЕВ С НАМИ</span><button class="done-btn">Сделано</button></li></ul></div>
+
+<div class="day" data-day="6"><h3>2 января (сб) — день зимних прогулок</h3><ul>
+<li><span class="task-text">🌅 Утро: спим до обеда</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">☀️ Днём: строим палатку</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌙 Вечер: говорить какую-нибудь фразу (злость, флирт, обида, радость и тп) - подобные видосы(желе брбрбр)</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌌 Ночь: строим палатку на ночь и силом там спим + роблокс</span><button class="done-btn">Сделано</button></li></ul></div>
+
+<div class="day" data-day="7"><h3>3 января (вс) — день пельменей / расход на день</h3><ul>
+<li><span class="task-text">🌅 Утро: спим до обеда</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">☀️ Днём: вика уходит</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌙 Вечер: ира лепит пельмени(мытье головы) / вика созвон с nice</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌌 Ночь: ЛЮТЫЙ МАЙНКРАФТ</span><button class="done-btn">Сделано</button></li></ul></div>
+
+<h2>🗓️ Неделя 3: Волшебные каникулы ❄️</h2>
+
+<div class="day" data-day="8"><h3>4 января (пн) — ночевка сновааа</h3><ul>
+<li><span class="task-text">🌅 Утро: ирина к обеду приходит к вике</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">☀️ Днём: сходить в сексшоп</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌙 Вечер: приготовить шаурму - жестк нямка</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌌 Ночь: чета смотреть с хуефофами (отказ не принимается)</span><button class="done-btn">Сделано</button></li></ul></div>
+
+<div class="day" data-day="9"><h3>5 января (вт) — день вместе, потом расход</h3><ul>
+<li><span class="task-text">🌅 Утро: кофе из тиктока (nemoloko)</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">☀️ Днём: идём в киношкууу</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌙 Вечер: расход по домам (ира мытье головы)</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌌 Ночь: ЛЮТЫЙ МАЙНКРАФТ/РОБЛОКС/СОЗВОН</span><button class="done-btn">Сделано</button></li></ul></div>
+
+<div class="day" data-day="10"><h3>6 января (ср) — раздельно</h3><ul>
+<li><span class="task-text">☀️ Днём: ира прогулка с соней / вика свои планы</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌙 Вечер: созвон с братьями.</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌌 Ночь: ЛЮТЕЙШИЙ ТТК С БРАТЬЯМИ</span><button class="done-btn">Сделано</button></li></ul></div>
+
+<div class="day" data-day="11"><h3>7 января (чт) — Рождество ✨</h3><ul>
+<li><span class="task-text">☀️ Днём: снова гости (хз у кого) / с викой в лютых макияжах</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌙 Вечер: покуш салатиков</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌌 Ночь: на залив</span><button class="done-btn">Сделано</button></li></ul></div>
+
+<div class="day" data-day="12"><h3>8 января (пт) — День кино 🎬</h3><ul>
+<li><span class="task-text">🌅 Утро: завтрак-сюрприз + составление киносписка</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">☀️ Днём: кино-марафон (2–3 фильма с перерывами)</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌙 Вечер: обсуждение + любимые снеки</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌌 Ночь: сладкие сны</span><button class="done-btn">Сделано</button></li></ul></div>
+
+<div class="day" data-day="13"><h3>9 января (сб) — День природы 🌲</h3><ul>
+<li><span class="task-text">🌅 Утро: термос с чаем + сборы в парк/лес</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">☀️ Днём: длинная прогулка, кормление птиц, фото зимних пейзажей</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌙 Вечер: тёплый душ, чай с облепихой</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌌 Ночь: дневник впечатлений</span><button class="done-btn">Сделано</button></li></ul></div>
+
+<div class="day" data-day="14"><h3>10 января (вс) — День «ничегонеделания» 🐱</h3><ul>
+<li><span class="task-text">🌅 Утро: валяться в кровати сколько хочется</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">☀️ Днём: сериалы/аниме/игры — полная свобода</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌙 Вечер: заказать доставку еды, никуда не выходить</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌌 Ночь: ночной просмотр любимого аниме</span><button class="done-btn">Сделано</button></li></ul></div>
+
+<div class="day" data-day="15"><h3>11 января (пн) — День планов 📝</h3><ul>
+<li><span class="task-text">🌅 Утро: завтрак + блокнот желаний</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">☀️ Днём: расписать цели на год, вишлист, бюджет</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌙 Вечер: красиво оформить планер/доску желаний</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌌 Ночь: визуализация — помечтать о хорошем</span><button class="done-btn">Сделано</button></li></ul></div>
+
+<div class="day" data-day="16"><h3>12 января (вт) — День красоты 💅</h3><ul>
+<li><span class="task-text">🌅 Утро: уходовая рутина + маски</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">☀️ Днём: шопинг чего-то приятного для себя</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌙 Вечер: примерка образов, фотосессия</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌌 Ночь: расслабляющая ванна</span><button class="done-btn">Сделано</button></li></ul></div>
+
+<div class="day" data-day="17"><h3>13 января (ср) — Старый Новый год (канун) 🥂</h3><ul>
+<li><span class="task-text">🌅 Утро: лёгкий день, подготовка</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">☀️ Днём: приготовить что-то вкусное «по-новогоднему»</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌙 Вечер: отметить Старый Новый год с близкими</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌌 Ночь: загадать ещё одно желание (можно!)</span><button class="done-btn">Сделано</button></li></ul></div>
+
+<div class="day" data-day="18"><h3>14 января (чт) — День благодарности 💌</h3><ul>
+<li><span class="task-text">🌅 Утро: список «за что я благодарна/благодарен»</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">☀️ Днём: написать тёплые сообщения близким</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌙 Вечер: пересмотреть фото каникул, собрать коллаж</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌌 Ночь: спокойный сон</span><button class="done-btn">Сделано</button></li></ul></div>
+
+<div class="day" data-day="19"><h3>15 января (пн) — Финальный день каникул 🌸</h3><ul>
+<li><span class="task-text">🌅 Утро: медленный завтрак, насладиться последним утром</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">☀️ Днём: подготовка к рабочим/учебным будням — одежда, сумка, планы</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌙 Вечер: уютный вечер, любимый фильм, ранний отбой</span><button class="done-btn">Сделано</button></li>
+<li><span class="task-text">🌌 Ночь: 💤 Спокойной ночи, Чикава! Каникулы удались!</span><button class="done-btn">Сделано</button></li></ul></div>
+
+<hr>
+<h2>🎀 Бонус: Кавайные напоминалки 🎀</h2>
+<blockquote>🍊 «Мандаринка в день — и настроение как у Чикавы!»<br>
+🧣 «Не забывай одеваться тепло — кавайность не отменяет мороз!»<br>
+📸 «Фоткай каждый день — потом будет что вспомнить!»<br>
+💤 «Сон — это тоже план. Выполняй его!»<br>
+🫶 «Обнимашки с близкими — обязательный пункт!»</blockquote>
+
+<p style="text-align:center; font-weight:bold; color:var(--pink);">Пусть каникулы будут такими же милыми и тёплыми, как Чикава в шарфике! 🐹❄️🎀</p>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const STORAGE_KEY = 'chikawa_planner_progress_v1';
+  const THEME_KEY = 'chikawa_planner_theme';
+
+  // Инициализация кнопок
+  document.querySelectorAll('.done-btn').forEach((btn, i) => {
+    btn.dataset.id = i;
+    btn.addEventListener('click', () => toggleDone(btn));
+  });
+
+  function toggleDone(btn) {
+    const li = btn.parentElement;
+    li.classList.toggle('done');
+    btn.textContent = li.classList.contains('done') ? '✅ Готово' : 'Сделано';
+    saveProgress();
+    updateProgress();
+    checkDayComplete(li.parentElement.parentElement);
+  }
+
+  function saveProgress() {
+    const state = [];
+    document.querySelectorAll('.done-btn').forEach(btn => {
+      state.push(btn.parentElement.classList.contains('done'));
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function loadProgress() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+    try {
+      const state = JSON.parse(saved);
+      document.querySelectorAll('.done-btn').forEach((btn, i) => {
+        if (state[i]) {
+          btn.parentElement.classList.add('done');
+          btn.textContent = '✅ Готово';
+        }
+      });
+      updateProgress();
+    } catch(e) {}
+  }
+
+  function updateProgress() {
+    const total = document.querySelectorAll('.done-btn').length;
+    const done = document.querySelectorAll('li.done').length;
+    const pct = Math.round((done / total) * 100);
+    const bar = document.getElementById('progressBar');
+    bar.style.width = pct + '%';
+    bar.textContent = pct + '%';
+    if (pct === 100) showToast('🎉 Ты выполнил(а) ВСЁ! Ты легенда кавайности! 🎀');
+  }
+
+  function checkDayComplete(dayEl) {
+    const lis = dayEl.querySelectorAll('li');
+    const doneLis = dayEl.querySelectorAll('li.done');
+    if (lis.length > 0 && lis.length === doneLis.length) {
+      dayEl.classList.add('complete');
+      launchConfetti();
+      showToast('🎉 День выполнен! Чикава гордится тобой! 🐹');
+    } else {
+      dayEl.classList.remove('complete');
+    }
+  }
+
+  function launchConfetti() {
+    const colors = ['#ff7eb3', '#ffb3d1', '#ffe1ef', '#7ed957', '#ffd93d', '#c084fc'];
+    for (let i = 0; i < 30; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+      c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4000);
+    }
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  function resetProgress() {
+    if (!confirm('Точно сбросить весь прогресс? 🥺')) return;
+    document.querySelectorAll('li.done').forEach(li => {
+      li.classList.remove('done');
+      const btn = li.querySelector('.done-btn');
+      if (btn) btn.textContent = 'Сделано';
+    });
+    document.querySelectorAll('.day.complete').forEach(d => d.classList.remove('complete'));
+    localStorage.removeItem(STORAGE_KEY);
+    updateProgress();
+    showToast('Прогресс сброшен ✨');
+  }
+
+  function toggleTheme() {
+    document.body.classList.toggle('night');
+    const isNight = document.body.classList.contains('night');
+    localStorage.setItem(THEME_KEY, isNight ? 'night' : 'day');
+    document.querySelector('.theme-btn').textContent = isNight ? '☀️ Тема' : '🌙 Тема';
+  }
+
+  // Загрузка темы
+  if (localStorage.getItem(THEME_KEY) === 'night') {
+    document.body.classList.add('night');
+    document.querySelector('.theme-btn').textContent = '☀️ Тема';
+  }
+
+  loadProgress();
+  updateProgress();
+</script>
+</body>
+</html>
